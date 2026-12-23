@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 30s
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+  # Add kube-state-metrics, node-exporter and application exporter targets
+  # after deploying the monitoring stack into the cluster.

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sis-config
+  namespace: sis-staging
+data:
+  APP_ENV: staging
+  DB_HOST: mysql.sis-staging.svc.cluster.local
+  DB_PORT: "3306"
+  DB_NAME: vanguard_sis

@@ -1,0 +1,11 @@
+/.env
+/terraform/aws/.terraform/
+/terraform/aws/*.tfstate
+/terraform/aws/*.tfstate.*
+/terraform/aws/terraform.tfvars
+*.pem
+*.key
+kubeconfig*
+backup*.sql
+*.log
+.DS_Store

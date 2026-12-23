@@ -1,0 +1,5 @@
+aws_region = "ap-southeast-1"
+project = "vanguard-sis"
+alert_email = "YOUR-APPROVED-EMAIL@example.com"
+monthly_budget_usd = 100
+# Supply db_password securely at apply time using TF_VAR_db_password.

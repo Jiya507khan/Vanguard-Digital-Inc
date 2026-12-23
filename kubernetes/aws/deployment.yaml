@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sis
+  namespace: sis-production
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: sis}
+  template:
+    metadata:
+      labels: {app: sis}
+    spec:
+      serviceAccountName: sis-runtime
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 33
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: sis
+          image: ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/vanguard-sis:RELEASE_TAG
+          ports: [{name: http, containerPort: 80}]
+          envFrom:
+            - configMapRef: {name: sis-config}
+            - secretRef: {name: sis-db}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          readinessProbe:
+            httpGet: {path: /health.php, port: http}
+          livenessProbe:
+            httpGet: {path: /health.php, port: http}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: run, mountPath: /var/run}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: run
+          emptyDir: {}
